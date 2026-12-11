@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083853-C8D5-CompletelySymmetricStatesWithFullySeparableProperMarginals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 1$ and $d\\ge 3$ be integers. If a completely symmetric density matrix $\\rho$ on $(\\mathbb C^N)^{\\otimes d}$ has fully separable reduced states on every nonempty proper subset of its parties, must $\\rho$ itself be fully separable?",
+          "title": "Do fully separable proper marginals force a completely symmetric state to be fully separable?",
+          "value": "The question asks whether full separability on every nonempty proper set of parties forces full separability of the entire completely symmetric state."
+        },
+        "zh": {
+          "statement": "设整数 $N\\ge 1$、$d\\ge 3$。如果 $(\\mathbb C^N)^{\\otimes d}$ 上的完全对称密度矩阵 $\\rho$ 在每个非空真子系统上的约化态均全可分，那么 $\\rho$ 本身是否一定全可分？",
+          "title": "完全对称态的所有真子系统约化态均全可分，能否推出原态全可分？",
+          "value": "本题问完全对称态在每个非空真子系统上的约化态均全可分时，整个系统的状态是否也全可分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lin Chen",
+          "Delin Chu",
+          "Lilong Qian",
+          "Yi Shen"
+        ],
+        "locator": "Section Six, Conclusion, item four, page fourteen.",
+        "path": "README.md",
+        "prior_credit": "Chen, Chu, Qian and Shen ask whether separability of every reduced state of a completely symmetric state implies separability of the original state.",
+        "revision": "00a5a036091f3452518f3d8c087802e048bfa730",
+        "sha256": "f4ed178e3e232332e0b281ea39d3440f29bcb2a636a30dee4e7f52576dc1313b"
+      },
+      "state": "preparing",
+      "target_digest": "d9addcb9f645d4c2221407fa4e929b72a2a17bf71e52578188e0838b3c588315"
+    }
+  }
 }
