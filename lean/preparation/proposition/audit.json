@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included and dimension zero is excluded. The registered parent range begins at three parties.",
+      "clause": "multipartite-domain",
+      "conclusion": "The implication applies to each matrix satisfying the state, symmetry and reduction hypotheses in that range.",
+      "definitions": "The complex product-basis words select one local basis label at each site. Every site has the same local dimension.",
+      "dependencies": "Section Two, page two, Equation Seven and its accompanying text supply the common local space and product basis.",
+      "hypotheses": "The local dimension is positive and the parent has at least three parties in the registered multipartite scope.",
+      "nonvacuity": "In local dimension one the trace-one matrix is the unique pure product projector. Coordinate product projectors exist in every admitted dimension.",
+      "quantifiers": "The common local dimension and the parent party count are universal, followed by the parent matrix.",
+      "scope_and_credit": "The authors phrase item four without a numerical cutoff. The three-party cutoff specifies its multipartite reading in light of the separately treated bipartite case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the zero matrix. A singular matrix of trace one may still satisfy the positivity condition.",
+      "clause": "density-matrix",
+      "conclusion": "The consequent uses the same normalized positive semidefinite parent matrix.",
+      "definitions": "Matrix positive semidefiniteness gives Hermitian symmetry and the nonnegative quadratic form described in the paper.",
+      "dependencies": "Section Two, page two, Equation Two and its surrounding text define the density matrix and its positivity.",
+      "hypotheses": "Both positive semidefiniteness and trace one are explicit hypotheses, before the hypothesis on reductions.",
+      "nonvacuity": "Projecting onto a unit coordinate product vector gives a positive semidefinite and trace-one matrix in every admitted dimension.",
+      "quantifiers": "The state conditions apply to every matrix subject to the universal quantifier, without fixing its rank.",
+      "scope_and_credit": "This is the density-state convention of Chen, Chu, Qian and Shen. The question supplies no full local support or rank assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty mixture fails normalization. A single surviving party uses the ordinary mixture of local pure states.",
+      "clause": "fully-separable-decomposition",
+      "conclusion": "The same definition gives full separability on the surviving parties and on the entire parent system.",
+      "definitions": "A product of local coordinates is the product-vector amplitude. Conjugation of the column amplitude makes each summand a projector.",
+      "dependencies": "Section One, Equation One gives the positive convex weights. Section Two, Equations Three and Four and Definition Two extend the decomposition across all parties.",
+      "hypotheses": "Each local complex vector has squared norm one. The finitely many real weights are positive and sum to one.",
+      "nonvacuity": "A single summand with unit weight gives any unit pure product projector.",
+      "quantifiers": "For each separable matrix the number of summands, weights and local vectors are existential. The entry equality holds on every row and column.",
+      "scope_and_credit": "The paper explicitly uses full separability in the multipartite case, and gives its equivalence with symmetric separability separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In addition to the identity and whole-party permutations, a single row slot and a single column slot can be exchanged independently.",
+      "clause": "complete-index-symmetry",
+      "conclusion": "Complete symmetry requires equality of the permuted and unpermuted matrix entries.",
+      "definitions": "The two injections designate the row and column slots. Reading the selected slot after permutation constructs each output word.",
+      "dependencies": "Section Two, Definition One and Equation Ten state entry invariance for every index permutation.",
+      "hypotheses": "The entries use the standard product basis. The allowed permutations include exchanges between row and column slots.",
+      "nonvacuity": "The product projector made from repetitions of a single coordinate vector satisfies this invariance at every admitted local dimension.",
+      "quantifiers": "The test is for every permutation of the combined row and column positions and every pair of product-basis words.",
+      "scope_and_credit": "This is the authors’ complete symmetry of the parent matrix. Ordinary invariance under exchanging whole subsystems is a different condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and full discarded sets are excluded. The quantifier includes one-party survivors and all single-party deletions.",
+      "clause": "all-proper-partial-traces",
+      "conclusion": "The universal assertion about the partial traces supplies the antecedent for the claim about the original state.",
+      "definitions": "The same discarded basis word extends both matrix indices. The complement of the discarded set indexes each surviving subsystem.",
+      "dependencies": "Section Two, Equations Thirteen and Fourteen and the following subset convention fix the reductions. Lemma Three concerns their symmetry.",
+      "hypotheses": "Full separability is assumed for each such reduction individually. Taking complements ranges over exactly the nonempty proper retained sets.",
+      "nonvacuity": "At three parties, both one-party and two-party reductions are tested. Every allowed reduction of a pure product projector is a pure product projector.",
+      "quantifiers": "Every nonempty proper discarded set is tested. The sum for each retained matrix entry ranges over every discarded basis assignment.",
+      "scope_and_credit": "The authors’ fourth question supplies the all-reductions condition. Their trace notation names the parties being discarded.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three-party parents of any positive common local dimension are included. Their one-party survivors use ordinary single-system states.",
+      "clause": "direction-and-credit",
+      "conclusion": "The proposed conclusion is full separability across all individual parties of the original state.",
+      "definitions": "Full separability is the same positive convex mixture notion at both levels, on the retained factors and on all factors respectively.",
+      "dependencies": "Conclusion item four supplies this direction. Lemma Three proves symmetry of reductions and Theorems Fourteen and Sixteen describe separability equivalences on the parent.",
+      "hypotheses": "The parent is a completely symmetric density matrix and every nonempty proper reduction is fully separable.",
+      "nonvacuity": "A density matrix formed by the tensor power of a coordinate projector provides an instance satisfying every premise.",
+      "quantifiers": "For each parent state, all proper reductions are tested in the antecedent and the full-state conclusion is asserted once.",
+      "scope_and_credit": "Lin Chen, Delin Chu, Lilong Qian and Yi Shen pose this question in item four. Item two asks independently about multi-qutrit states without the reduction premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0e1cd95da1eb8bdca84634a64b059af42e30d14373d80a05ee3412753e63a07",
+  "repository": "lean4human/L4H-20261211-083853-C8D5-CompletelySymmetricStatesWithFullySeparableProperMarginals",
+  "reviewer_operation": "site-review-fsjyVuc-ANStZOzINInXngDSnYqjGLgjO98ChcDSYRQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fourth item of the conclusion asks whether all reduced states being separable for a completely symmetric state implies separability of the original state. The paper defines separability in the multipartite case as full separability and constructs the reduction by tracing out the named parties. Complementation accounts for every nonempty proper retained system. The separability tests both use finite convex mixtures of normalized product projectors. The registered parent range starts with three parties in the multipartite setting. The fourth item gives no numerical lower bound in its wording. For two parties the one-party premises hold automatically and Section Four, subsection F gives a bipartite completely symmetric entangled state. The source uses permutations of all combined index positions and states no support or rank restriction for item four. The second item fixes the local dimension at three and omits the marginal premise. Lemma Three and the parent-state separability equivalences have separate conclusions.",
+  "source_digest": "f4ed178e3e232332e0b281ea39d3440f29bcb2a636a30dee4e7f52576dc1313b",
+  "target_id": "proposition"
+}
