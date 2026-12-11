@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ and $d\\ge 3$ be integers.",
+      "id": "multipartite-domain",
+      "lean_fragment": "∀ (N d : ℕ), 1 ≤ N → 3 ≤ d →\n    ∀ ρ : Matrix (Fin d → Fin N) (Fin d → Fin N) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "density-matrix",
+      "lean_fragment": "ρ.PosSemidef → Matrix.trace ρ = 1 → completelySymmetric →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Full separability means a finite convex combination of projectors onto tensor products of unit local complex vectors. The real weights are strictly positive and sum to one.",
+      "id": "fully-separable-decomposition",
+      "lean_fragment": "let fullySeparable :=\n        fun (ι : Type) [Fintype ι] (σ : Matrix (ι → Fin N) (ι → Fin N) ℂ) =>\n          ∃ (m : ℕ) (p : Fin m → ℝ) (v : Fin m → ι → Fin N → ℂ),\n            (∀ s, 0 < p s) ∧ (∑ s, p s) = 1 ∧\n            (∀ s k, (∑ j, Complex.normSq (v s k j)) = 1) ∧\n            ∀ u w, σ u w = ∑ s, (p s : ℂ) *\n              ((∏ k, v s k (u k)) * star (∏ k, v s k (w k)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Complete symmetry means invariance of the matrix entries in the standard product basis under every permutation of all $2d$ row and column index positions.",
+      "id": "complete-index-symmetry",
+      "lean_fragment": "let completelySymmetric : Prop :=\n        ∀ (π : Equiv.Perm (Fin d ⊕ Fin d)) (i j : Fin d → Fin N),\n          ρ (fun k => Sum.elim i j (π (Sum.inl k)))\n            (fun k => Sum.elim i j (π (Sum.inr k))) = ρ i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonempty proper subset $K$ of the parties, the reduced state is $\\operatorname{Tr}_{K}\\rho$, obtained by tracing out the parties in $K$. Full separability of that reduced state is with respect to the remaining individual parties.",
+      "id": "all-proper-partial-traces",
+      "lean_fragment": "(∀ K : Finset (Fin d), K.Nonempty → K ≠ Finset.univ →\n          let word :=\n            fun (u : {k : Fin d // k ∉ K} → Fin N)\n                (t : {k : Fin d // k ∈ K} → Fin N) (k : Fin d) =>\n              if hk : k ∈ K then t ⟨k, hk⟩ else u ⟨k, hk⟩\n          let marginal :\n              Matrix ({k : Fin d // k ∉ K} → Fin N)\n                ({k : Fin d // k ∉ K} → Fin N) ℂ :=\n            fun u w => ∑ t : ({k : Fin d // k ∈ K} → Fin N), ρ (word u t) (word w t)\n          fullySeparable {k : Fin d // k ∉ K} marginal) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N\\ge 1$ and $d\\ge 3$ be integers. If a completely symmetric density matrix $\\rho$ on $(\\mathbb C^N)^{\\otimes d}$ has fully separable reduced states on every nonempty proper subset of its parties, must $\\rho$ itself be fully separable?",
+      "id": "direction-and-credit",
+      "lean_fragment": "fullySeparable {k : Fin d // k ∉ K} marginal) →\n        fullySeparable (Fin d) ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-00a5a036091f3452518f3d8c087802e048bfa730",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states the multipartite scope explicitly, quantifies over all positive common local dimensions and all nonempty proper reductions, and uses the same product-projector definition of full separability on both levels.",
+      "credit": "Lin Chen, Delin Chu, Lilong Qian and Yi Shen posed the question in the fourth item of the conclusion of their December 2018 preprint. The second item is their independent multi-qutrit question.",
+      "motivation": "Full separability survives discarding parties. The question asks whether complete symmetry permits the reverse inference when every proper reduced state is fully separable.",
+      "statement": "Let $N\\ge 1$ and $d\\ge 3$ be integers. If a completely symmetric density matrix $\\rho$ on $(\\mathbb C^N)^{\\otimes d}$ has fully separable reduced states on every nonempty proper subset of its parties, must $\\rho$ itself be fully separable?",
+      "title": "Do fully separable proper marginals force a completely symmetric state to be fully separable?"
+    },
+    "zh": {
+      "contribution": "形式化明确了从三方开始的多方范围，量化所有正的共同局部维数和所有非空真子系统，并用同一个纯积态投影凸分解定义约化态和原态的全可分性。",
+      "credit": "Lin Chen、Delin Chu、Lilong Qian 和 Yi Shen 在二零一八年十二月预印本的结论第四项提出本题。结论第二项是独立的多量子三能级系统问题。",
+      "motivation": "全可分态在舍去部分参与方后仍然全可分。本题问完全对称性是否足以从所有真约化态的全可分性反推原态也全可分。",
+      "statement": "设整数 $N\\ge 1$、$d\\ge 3$。如果 $(\\mathbb C^N)^{\\otimes d}$ 上的完全对称密度矩阵 $\\rho$ 在每个非空真子系统上的约化态均全可分，那么 $\\rho$ 本身是否一定全可分？",
+      "title": "完全对称态的所有真子系统约化态均全可分，能否推出原态全可分？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083853-C8D5-CompletelySymmetricStatesWithFullySeparableProperMarginals",
+  "review_scope": {
+    "boundary_cases": "The target includes one-dimensional local space and starts at three parent parties. It excludes zero local dimension and the empty and full traced sets. A one-party survivor is allowed.",
+    "correspondence": {
+      "conclusion": "The implication under review concludes that the original state is fully separable across its individual parties.",
+      "correspondence": "Finite basis words represent the standard tensor basis. The permutation acts on both kinds of index slot. The shared discarded word in both matrix indices implements diagonal summation.",
+      "definitions": "The introductory convex decomposition and the preliminary definitions provide density matrices, complete entry-index symmetry, full separability and partial trace over a set of parties.",
+      "hypotheses": "The common local dimension is positive, the parent has at least three parties, and the parent is positive semidefinite, trace one and completely symmetric. Every proper nonempty reduced system is fully separable.",
+      "reviewer": "site-review-fsjyVuc-ANStZOzINInXngDSnYqjGLgjO98ChcDSYRQ",
+      "scope": "This is the fourth question in its multipartite range. It has unrestricted positive common local dimension and a premise about every proper reduction. The independent multi-qutrit question is item two.",
+      "source_statement": "Section Six, Conclusion, fourth item, on page fourteen of the fourth arXiv version asks whether separability of all reduced states of a completely symmetric state implies separability of that state."
+    },
+    "dependencies": "The comparison uses Equations One, Two, Seven, Ten and Fourteen, Definitions One and Two, and the subset convention. The Lean target imports Mathlib.",
+    "domains": "The parent is a complex matrix indexed by product-basis words on a common finite local basis. A reduced matrix is indexed by the product-basis words on the parties left after tracing.",
+    "nonvacuity": "A projector onto a tensor power of a single coordinate unit vector satisfies positivity, trace one, complete symmetry and full separability of all proper reductions.",
+    "preparer": "site-publication-00a5a036091f3452518f3d8c087802e048bfa730",
+    "reviewer": "site-review-fsjyVuc-ANStZOzINInXngDSnYqjGLgjO98ChcDSYRQ",
+    "source_sha256": "f4ed178e3e232332e0b281ea39d3440f29bcb2a636a30dee4e7f52576dc1313b",
+    "target_digest": "d9addcb9f645d4c2221407fa4e929b72a2a17bf71e52578188e0838b3c588315"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lin Chen",
+      "Delin Chu",
+      "Lilong Qian",
+      "Yi Shen"
+    ],
+    "locator": "Section Six, Conclusion, item four, page fourteen.",
+    "path": "README.md",
+    "prior_credit": "Chen, Chu, Qian and Shen ask whether separability of every reduced state of a completely symmetric state implies separability of the original state.",
+    "revision": "00a5a036091f3452518f3d8c087802e048bfa730",
+    "sha256": "f4ed178e3e232332e0b281ea39d3440f29bcb2a636a30dee4e7f52576dc1313b"
+  },
+  "source_digest": "f4ed178e3e232332e0b281ea39d3440f29bcb2a636a30dee4e7f52576dc1313b",
+  "sources": {
+    "README.md": {
+      "sha256": "f4ed178e3e232332e0b281ea39d3440f29bcb2a636a30dee4e7f52576dc1313b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N d : ℕ), 1 ≤ N → 3 ≤ d →\n    ∀ ρ : Matrix (Fin d → Fin N) (Fin d → Fin N) ℂ,\n      let fullySeparable :=\n        fun (ι : Type) [Fintype ι] (σ : Matrix (ι → Fin N) (ι → Fin N) ℂ) =>\n          ∃ (m : ℕ) (p : Fin m → ℝ) (v : Fin m → ι → Fin N → ℂ),\n            (∀ s, 0 < p s) ∧ (∑ s, p s) = 1 ∧\n            (∀ s k, (∑ j, Complex.normSq (v s k j)) = 1) ∧\n            ∀ u w, σ u w = ∑ s, (p s : ℂ) *\n              ((∏ k, v s k (u k)) * star (∏ k, v s k (w k)))\n      let completelySymmetric : Prop :=\n        ∀ (π : Equiv.Perm (Fin d ⊕ Fin d)) (i j : Fin d → Fin N),\n          ρ (fun k => Sum.elim i j (π (Sum.inl k)))\n            (fun k => Sum.elim i j (π (Sum.inr k))) = ρ i j\n      ρ.PosSemidef → Matrix.trace ρ = 1 → completelySymmetric →\n        (∀ K : Finset (Fin d), K.Nonempty → K ≠ Finset.univ →\n          let word :=\n            fun (u : {k : Fin d // k ∉ K} → Fin N)\n                (t : {k : Fin d // k ∈ K} → Fin N) (k : Fin d) =>\n              if hk : k ∈ K then t ⟨k, hk⟩ else u ⟨k, hk⟩\n          let marginal :\n              Matrix ({k : Fin d // k ∉ K} → Fin N)\n                ({k : Fin d // k ∉ K} → Fin N) ℂ :=\n            fun u w => ∑ t : ({k : Fin d // k ∈ K} → Fin N), ρ (word u t) (word w t)\n          fullySeparable {k : Fin d // k ∉ K} marginal) →\n        fullySeparable (Fin d) ρ\n",
+    "state": "preparing",
+    "target_digest": "d9addcb9f645d4c2221407fa4e929b72a2a17bf71e52578188e0838b3c588315"
+  },
+  "target_id": "proposition"
+}
