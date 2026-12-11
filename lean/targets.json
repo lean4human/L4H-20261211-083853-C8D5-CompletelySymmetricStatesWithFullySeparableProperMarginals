@@ -24,6 +24,30 @@
           "value": "本题问完全对称态在每个非空真子系统上的约化态均全可分时，整个系统的状态是否也全可分。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes one-dimensional local space and starts at three parent parties. It excludes zero local dimension and the empty and full traced sets. A one-party survivor is allowed.",
+        "correspondence": {
+          "conclusion": "The implication under review concludes that the original state is fully separable across its individual parties.",
+          "correspondence": "Finite basis words represent the standard tensor basis. The permutation acts on both kinds of index slot. The shared discarded word in both matrix indices implements diagonal summation.",
+          "definitions": "The introductory convex decomposition and the preliminary definitions provide density matrices, complete entry-index symmetry, full separability and partial trace over a set of parties.",
+          "hypotheses": "The common local dimension is positive, the parent has at least three parties, and the parent is positive semidefinite, trace one and completely symmetric. Every proper nonempty reduced system is fully separable.",
+          "reviewer": "site-review-fsjyVuc-ANStZOzINInXngDSnYqjGLgjO98ChcDSYRQ",
+          "scope": "This is the fourth question in its multipartite range. It has unrestricted positive common local dimension and a premise about every proper reduction. The independent multi-qutrit question is item two.",
+          "source_statement": "Section Six, Conclusion, fourth item, on page fourteen of the fourth arXiv version asks whether separability of all reduced states of a completely symmetric state implies separability of that state."
+        },
+        "dependencies": "The comparison uses Equations One, Two, Seven, Ten and Fourteen, Definitions One and Two, and the subset convention. The Lean target imports Mathlib.",
+        "domains": "The parent is a complex matrix indexed by product-basis words on a common finite local basis. A reduced matrix is indexed by the product-basis words on the parties left after tracing.",
+        "evidence": {
+          "audit_sha256": "10db8b2e44a71847998c09d44d913ec93cefc8680c23e8c793e5e7bd283f1981",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0e1cd95da1eb8bdca84634a64b059af42e30d14373d80a05ee3412753e63a07"
+        },
+        "nonvacuity": "A projector onto a tensor power of a single coordinate unit vector satisfies positivity, trace one, complete symmetry and full separability of all proper reductions.",
+        "preparer": "site-publication-00a5a036091f3452518f3d8c087802e048bfa730",
+        "reviewer": "site-review-fsjyVuc-ANStZOzINInXngDSnYqjGLgjO98ChcDSYRQ",
+        "source_sha256": "f4ed178e3e232332e0b281ea39d3440f29bcb2a636a30dee4e7f52576dc1313b",
+        "target_digest": "d9addcb9f645d4c2221407fa4e929b72a2a17bf71e52578188e0838b3c588315"
+      },
       "source": {
         "authors": [
           "Lin Chen",
@@ -37,7 +61,7 @@
         "revision": "00a5a036091f3452518f3d8c087802e048bfa730",
         "sha256": "f4ed178e3e232332e0b281ea39d3440f29bcb2a636a30dee4e7f52576dc1313b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9addcb9f645d4c2221407fa4e929b72a2a17bf71e52578188e0838b3c588315"
     }
   }
